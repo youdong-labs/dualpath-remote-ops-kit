@@ -46,7 +46,7 @@ service running, start type correct, port actually listening on the overlay
 address — and repairs what it finds (start it; if it's up but not listening,
 wait for the overlay address to appear, then restart the service). Run it at
 startup and every few minutes from a scheduled task, SYSTEM context, with a
-plain append-only log. Assertions about *outcomes*, not about *settings*.
+plain append-only log. Assertions about *outcomes*, not about *settings*. (`scripts/sshd_guard.ps1` is exactly this, ready to register.)
 
 ### 4. Bridge-session command landing for GUI work
 
@@ -68,7 +68,7 @@ Supporting habits:
 - **One entry point**: give your team a single wrapper (`run` / `guest` /
   `health`) that tries main, retries once, then fails over to backup and
   *says which path served*. Nobody should have to remember which script fits
-  which failure.
+  which failure. (`scripts/dualpath_ctl.py` is ours.)
 - **Files ≠ commands**: bulk file transfer should ride the fastest boring
   route available (shared folder, direct download on the target), not your
   command tunnel. Tunnels are for commands and small files; chunk large
@@ -83,6 +83,9 @@ scripts/
   bridge_rpc.py           GUI-session bridge calls over the main path
   revtun_loop.ps1         target-side reverse-tunnel keeper (loop-hosted)
   install_revtun_task.bat registers the loop as a logon task on the target
+  dualpath_ctl.py         one entry point: run / guest / health with failover
+  sshd_guard.ps1          target-side assertion self-heal for the sshd service
+  install_guard_task.bat  registers the guard (startup + every 5 minutes)
 config.example.env        every value you must fill in
 ```
 
